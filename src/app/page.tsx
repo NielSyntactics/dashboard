@@ -127,6 +127,35 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Top Products */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Products</CardTitle>
+            <CardDescription>Best performing products this month</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { name: "Product A", units: 1240, revenue: "$12,400", status: "In Stock" },
+                { name: "Product B", units: 980, revenue: "$9,800", status: "In Stock" },
+                { name: "Product C", units: 750, revenue: "$7,500", status: "Low Stock" },
+                { name: "Product D", units: 430, revenue: "$4,300", status: "Out of Stock" },
+              ].map((product) => (
+                <div key={product.name} className="flex flex-col gap-2 rounded-lg border p-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium">{product.name}</span>
+                    <Badge variant={product.status === "Out of Stock" ? "destructive" : product.status === "Low Stock" ? "secondary" : "outline"}>
+                      {product.status}
+                    </Badge>
+                  </div>
+                  <div className="text-2xl font-bold">{product.revenue}</div>
+                  <p className="text-xs text-muted-foreground">{product.units} units sold</p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </main>
     </div>
   );
